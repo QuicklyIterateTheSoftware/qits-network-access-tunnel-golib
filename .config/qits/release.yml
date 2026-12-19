@@ -3,6 +3,6 @@
 # eu.wohlben.qits:qits-network-access-tunnel:<version> (packaging aar). The .aar is not a Go
 # module: no Go version of this repository is published.
 archetype: android-library
-android-library: { package: ./tunnel, javapkg: eu.wohlben.qits.tunnel, androidapi: 29 }
+android-library: { package: ./tunnel, javapkg: eu.wohlben.qits, androidapi: 29 }
 artifacts:
   - { type: maven, name: "eu.wohlben.qits:qits-network-access-tunnel", path: ., sbom: .sbom/sbom.json }

@@ -35,11 +35,11 @@ func SetLogger(l Logger)                    // off (nil) by default
 - Logging goes to the app's `Logger` and is off by default. No line carries a key.
 
 In Java and Kotlin, gomobile prefixes the `-javapkg` to the Go package name, so the classes are in
-`eu.wohlben.qits.tunnel.tunnel`. The package-level functions are static methods of the class
+`eu.wohlben.qits.tunnel`. The package-level functions are static methods of the class
 `Tunnel`, and the `Tunnel` struct, whose name that class takes, is the class `Tunnel_`:
 
 ```kotlin
-import eu.wohlben.qits.tunnel.tunnel.Tunnel
+import eu.wohlben.qits.tunnel.Tunnel
 
 val t = Tunnel.start(tunnelJson, privateKey)   // a Tunnel_
 val proxy = Proxy(Proxy.Type.HTTP, InetSocketAddress("127.0.0.1", t.proxyPort().toInt()))
@@ -89,12 +89,12 @@ needs no root. `TestNoKeepaliveIsSentWhileIdle` idles for 45 s, in parallel with
 
 The `.aar`, with ci-slot's Android SDK and NDK:
 
-    gomobile bind -target android -androidapi 29 -javapkg eu.wohlben.qits.tunnel \
+    gomobile bind -target android -androidapi 29 -javapkg eu.wohlben.qits \
       -o target/qits-network-access-tunnel.aar ./tunnel
 
 `go.mod` names `golang.org/x/mobile/cmd/gobind` as a tool, so the module graph holds the
 `golang.org/x/mobile` that gomobile's generated code imports. It is the version ci-slot's
-gomobile is built from. `go tool gobind -lang=go,java -javapkg eu.wohlben.qits.tunnel -outdir
+gomobile is built from. `go tool gobind -lang=go,java -javapkg eu.wohlben.qits -outdir
 <dir> ./tunnel` checks the bindings without an NDK.
 
 The `go` directive follows the platform's ci-slot Go. Raise it when ci-slot moves, and never above it.

@@ -16,4 +16,4 @@ actions:
   - name: test
     execute: go test ./...
   - name: bind
-    execute: gomobile bind -target android -androidapi 29 -javapkg eu.wohlben.qits.tunnel -o target/qits-network-access-tunnel.aar ./tunnel
+    execute: gomobile bind -target android -androidapi 29 -javapkg eu.wohlben.qits -o target/qits-network-access-tunnel.aar ./tunnel

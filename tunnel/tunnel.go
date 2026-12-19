@@ -3,7 +3,7 @@
 // dials platform names through it. No VpnService and no TUN interface: only traffic the app sends
 // to the proxy uses the tunnel.
 //
-// The package is bound for Android with gomobile (`gomobile bind -javapkg eu.wohlben.qits.tunnel
+// The package is bound for Android with gomobile (`gomobile bind -javapkg eu.wohlben.qits
 // ./tunnel`), so its exported surface uses only types gomobile binds: strings, ints, bools, errors,
 // pointers to exported structs, and interfaces for callbacks. The package-level functions land in
 // the Java class eu.wohlben.qits.tunnel.Tunnel, and because that name is taken the Tunnel struct is
