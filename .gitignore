@@ -15,3 +15,9 @@ node_modules/
 
 # Logs
 *.log
+
+# Go test reports, coverage and the SBOM the release writes
+.qits-reports/
+*.test
+cover.out
+.sbom/
