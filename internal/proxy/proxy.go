@@ -191,6 +191,12 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, ErrClosed.Error(), http.StatusServiceUnavailable)
 			return
 		}
+		// Without full duplex the server closes the request body when the answer starts. The
+		// transport may still be reading that body's end; the failed read makes it close the
+		// upstream connection under the answer (qits-4371).
+		if err := http.NewResponseController(w).EnableFullDuplex(); err != nil {
+			p.logf("%s host=%s no full duplex, the answer can be cut (%v)", r.Method, r.Host, err)
+		}
 		p.forward.ServeHTTP(w, r)
 	default:
 		p.logf("%s host=%s status=%d (not a proxy request)", r.Method, r.Host, http.StatusBadRequest)
