@@ -10,6 +10,9 @@ It is bound for Android with gomobile and released as an `.aar`,
 (`.config/qits/release.yml`, qits-release's `android-library` archetype). The `.aar` is not a Go
 module: no Go version of this repository is published.
 
+The app pins it in its Gradle version catalog (`gradle/libs.versions.toml`, `qitsTunnel`).
+qits-maintenance reads that pin and bumps it after each release of this repository (qits-4977).
+
 ## API (package `tunnel`)
 
 ```go
